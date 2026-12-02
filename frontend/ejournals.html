@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Journals | KIU Library</title>
+
+    <link rel="icon" href="./kiu_logo.png">
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="nav-container">
+
+            <div class="brand">
+
+                <a href="index.html" class="brand-home">
+                    <img
+                        src="./kiu_logo.png"
+                        alt="Kishoreganj University Logo"
+                    >
+
+                    <div class="brand-text">
+                        <span class="brand-title">
+                            KIU Library
+                        </span>
+                    </div>
+                </a>
+
+                <div class="brand-subtitle">
+
+                    <button
+                        type="button"
+                        class="brand-link"
+                        data-info="knowledge"
+                    >
+                        Knowledge
+                    </button>
+
+                    <span>·</span>
+
+                    <button
+                        type="button"
+                        class="brand-link"
+                        data-info="information"
+                    >
+                        Information
+                    </button>
+
+                    <span>·</span>
+
+                    <button
+                        type="button"
+                        class="brand-link"
+                        data-info="understanding"
+                    >
+                        Understanding
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <nav id="mainNav" class="main-nav">
+
+                <a href="index.html">Home</a>
+
+                <a href="services.html">Services</a>
+
+                <a href="resources.html">Resources</a>
+
+                <a href="notices.html">Notices</a>
+
+                <a href="contact.html">Contact</a>
+
+                <a
+                    href="login.html"
+                    class="nav-login"
+                    id="authNavLink"
+                >
+                    Sign in
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- E-JOURNALS PAGE -->
+    <main>
+        <section class="resources-section">
+            <div class="section-container">
+
+                <div class="mb-4">
+                    <a href="resources.html" class="text-xs font-mono uppercase tracking-wider text-charcoal/70 hover:text-ink transition">
+                        ← Back to Digital Resources
+                    </a>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">
+                            KIU DIGITAL ARCHIVE
+                        </span>
+
+                        <h1>
+                            E-Journals Collection
+                        </h1>
+                    </div>
+
+                    <p>
+                        Read open-access peer-reviewed papers and research summaries
+                        across 6 major academic journal platforms directly on KIU Library.
+                    </p>
+                </div>
+
+                <!-- 6 POPULAR E-JOURNALS SELECTOR -->
+                <div class="resource-category">
+                    <div class="resource-category-title">
+                        <span>6 FEATURED E-JOURNALS</span>
+                        <small>Select a journal collection to filter articles</small>
+                    </div>
+
+                    <div id="journalCardsGrid" class="resource-grid"></div>
+                </div>
+
+                <!-- SEARCH & ACTIVE FILTER BAR -->
+                <div class="mt-8 rounded border border-ink/15 bg-parchment/70 p-4 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+                    <div class="flex flex-wrap items-center gap-2" id="filterPills"></div>
+
+                    <div class="flex items-center gap-2 w-full md:w-80">
+                        <input
+                            id="journalSearchInput"
+                            type="search"
+                            placeholder="Search title, author, topic..."
+                            class="w-full rounded border border-ink/20 bg-white px-3 py-2 text-sm text-ink placeholder:text-charcoal/40 focus:outline-none focus:border-ink"
+                        >
+                    </div>
+                </div>
+
+                <!-- ARTICLES LIST -->
+                <div class="mt-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 id="activeCollectionHeading" class="font-display text-xl text-ink">
+                            All Featured E-Journals
+                        </h2>
+                        <span id="articleCountBadge" class="text-xs font-mono text-charcoal/60"></span>
+                    </div>
+
+                    <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+    <!-- IN-PAGE ARTICLE READER MODAL -->
+    <div
+        id="articleReaderModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="readerTitle"
+    >
+        <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded border border-ink/20 bg-parchment p-6 shadow-xl">
+            <div class="flex items-start justify-between gap-4 border-b border-ink/10 pb-4">
+                <div>
+                    <span id="readerJournalMeta" class="text-xs font-mono uppercase tracking-wider text-rust"></span>
+                    <h3 id="readerTitle" class="font-display text-2xl text-ink mt-1"></h3>
+                    <p id="readerAuthors" class="text-sm text-charcoal/70 mt-1"></p>
+                </div>
+
+                <button
+                    id="closeReaderBtn"
+                    type="button"
+                    class="rounded border border-ink/20 px-3 py-1 text-xs font-mono text-ink hover:bg-parchmentDark transition"
+                >
+                    Close
+                </button>
+            </div>
+
+            <div class="mt-4 space-y-4 text-sm leading-relaxed text-charcoal">
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1">Abstract</h4>
+                    <p id="readerAbstract"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1">Key Research Highlights</h4>
+                    <ul id="readerHighlights" class="list-disc pl-5 space-y-1"></ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1">Full-Text Summary</h4>
+                    <p id="readerFullText"></p>
+                </div>
+
+                <div class="rounded border border-ink/10 bg-white/70 p-3">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-xs font-mono uppercase tracking-wider text-charcoal/60">APA Citation</span>
+                        <button
+                            id="modalCopyCitationBtn"
+                            type="button"
+                            class="text-xs font-mono bg-ink text-parchment px-2.5 py-1 rounded hover:bg-ink/90 transition"
+                        >
+                            Copy citation
+                        </button>
+                    </div>
+                    <p id="readerCitation" class="text-xs font-mono text-charcoal/80"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <div class="footer-logo">
+                        <img src="./kiu_logo.png" alt="KIU">
+                    </div>
+
+                    <div>
+                        <h3>KIU Library</h3>
+
+                        <p>
+                            Knowledge · Information · Understanding
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="footer-description">
+                    Providing access to knowledge and information
+                    resources for the Kishoreganj University community.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="notices.html">Notices</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Account</h4>
+
+                <a href="login.html">Sign in</a>
+                <a href="dashboard.html">My Library</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Contact</h4>
+
+                <a href="mailto:library@kiu.ac.bd">
+                    library@kiu.ac.bd
+                </a>
+
+                <span>
+                    02-9988 32221
+                </span>
+
+                <span>
+                    Kishoreganj, Bangladesh
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 Kishoreganj University Library
+            </span>
+
+            <span>
+                All rights reserved.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/auth.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+      const EJOURNALS = [
+        {
+          id: "ieee",
+          symbol: "IEEE",
+          name: "IEEE",
+          tagline: "Engineering & technology",
+          issn: "ISSN 2169-3536",
+          description: "Peer-reviewed publications in electrical engineering, computer science, telecommunications, and AI systems."
+        },
+        {
+          id: "nature",
+          symbol: "N",
+          name: "Nature",
+          tagline: "Science & research",
+          issn: "ISSN 1476-4687",
+          description: "Multidisciplinary natural sciences research covering physics, biology, climate science, and computational modeling."
+        },
+        {
+          id: "sciencedirect",
+          symbol: "SD",
+          name: "ScienceDirect",
+          tagline: "Scientific literature",
+          issn: "ISSN 0164-1212",
+          description: "Full-text scientific, technical, and health research journals across applied sciences and engineering."
+        },
+        {
+          id: "jstor",
+          symbol: "J",
+          name: "JSTOR",
+          tagline: "Academic journals",
+          issn: "ISSN 0002-8282",
+          description: "Archival and current scholarship in economics, humanities, history, literature, and social sciences."
+        },
+        {
+          id: "taylor-francis",
+          symbol: "TF",
+          name: "Taylor & Francis",
+          tagline: "Research publications",
+          issn: "ISSN 0020-7160",
+          description: "Peer-reviewed scholarship spanning applied mathematics, education, environmental studies, and policy."
+        },
+        {
+          id: "emerald",
+          symbol: "E",
+          name: "Emerald",
+          tagline: "Business & research",
+          issn: "ISSN 1367-3270",
+          description: "Research in management, finance, library and information science, and organizational strategy."
+        }
+      ];
+
+      const JOURNAL_ARTICLES = [
+        {
+          id: "art-ieee-1",
+          journalId: "ieee",
+          journalName: "IEEE Access",
+          volume: "Vol. 14, Issue 3 · 2026",
+          subject: "Computer Science",
+          title: "Lightweight Edge AI Architectures for Low-Power Agricultural Sensor Networks",
+          authors: "M. Rahman, S. Chowdhury, T. Ahmed",
+          abstract: "Presents a quantized neural inference pipeline designed for microcontroller-based field sensors monitoring soil moisture and crop stress in rural deployments.",
+          highlights: [
+            "Reduces peak RAM footprint by 64% compared to standard MobileNetV2 baselines.",
+            "Maintains 94.2% classification accuracy on multi-spectral leaf disease datasets.",
+            "Operates continuously for 11 months on a single solar-assisted battery cell."
+          ],
+          fullText: "By combining structured 4-bit weight quantization with event-driven LoRaWAN packet scheduling, edge nodes process telemetry locally and transmit only anomaly alerts. Field benchmarks across haor agricultural plots demonstrate reliable operation under intermittent connectivity.",
+          citation: "Rahman, M., Chowdhury, S., & Ahmed, T. (2026). Lightweight Edge AI Architectures for Low-Power Agricultural Sensor Networks. IEEE Access, 14(3), 1120–1134."
+        },
+        {
+          id: "art-ieee-2",
+          journalId: "ieee",
+          journalName: "IEEE Transactions on Power Systems",
+          volume: "Vol. 41, Issue 2 · 2026",
+          subject: "Electrical Engineering",
+          title: "Microgrid Load Forecasting Using Hybrid Transformer-ARIMA Models",
+          authors: "K. Hasan, N. Sultana",
+          abstract: "Evaluates short-term electricity demand forecasting for regional distribution feeders integrating rooftop solar generation.",
+          highlights: [
+            "Lowers mean absolute percentage error (MAPE) to 2.8% across seasonal transitions.",
+            "Captures sudden cloud-cover solar ramps using 15-minute meteorological features."
+          ],
+          fullText: "Hybridizing seasonal ARIMA residuals with a compact temporal attention block improves feeder scheduling stability without requiring high-performance GPU clusters at local substations.",
+          citation: "Hasan, K., & Sultana, N. (2026). Microgrid Load Forecasting Using Hybrid Transformer-ARIMA Models. IEEE Transactions on Power Systems, 41(2), 405–418."
+        },
+        {
+          id: "art-nature-1",
+          journalId: "nature",
+          journalName: "Nature",
+          volume: "Vol. 638, Issue 8049 · 2026",
+          subject: "Environmental Science",
+          title: "Hydrological Resilience of Freshwater Wetland Ecosystems Under Monsoon Variability",
+          authors: "A. Karim, R. Das, E. Lindqvist",
+          abstract: "Analyzes two decades of satellite altimetry and basin sediment records to quantify floodwater retention dynamics in South Asian floodplain wetlands.",
+          highlights: [
+            "Demonstrates that intact wetland basins attenuate downstream peak flood stages by up to 27%.",
+            "Identifies seasonal connectivity thresholds critical for native fish spawning cycles."
+          ],
+          fullText: "Integrating Sentinel-1 synthetic aperture radar time series with basin-scale hydrological modeling reveals how seasonal inundation pulses sustain biodiversity and groundwater recharge across low-lying river basins.",
+          citation: "Karim, A., Das, R., & Lindqvist, E. (2026). Hydrological Resilience of Freshwater Wetland Ecosystems Under Monsoon Variability. Nature, 638(8049), 88–95."
+        },
+        {
+          id: "art-nature-2",
+          journalId: "nature",
+          journalName: "Nature Computational Science",
+          volume: "Vol. 6, Issue 1 · 2026",
+          subject: "Computational Biology",
+          title: "Graph-Based Protein-Ligand Affinity Prediction with Uncertainty Calibration",
+          authors: "F. Jahan, P. Chakraborty",
+          abstract: "Introduces an equivariant molecular graph network that pairs binding affinity predictions with calibrated epistemic confidence intervals.",
+          highlights: [
+            "Outperforms docking baselines on unseen protein families by 18% in Spearman rank correlation.",
+            "Flags out-of-distribution chemical scaffolds prior to wet-lab screening."
+          ],
+          fullText: "Incorporating 3D interatomic distance geometry alongside evidential regression enables researchers to prioritize candidate compounds with both strong predicted affinity and low structural uncertainty.",
+          citation: "Jahan, F., & Chakraborty, P. (2026). Graph-Based Protein-Ligand Affinity Prediction with Uncertainty Calibration. Nature Computational Science, 6(1), 42–53."
+        },
+        {
+          id: "art-sd-1",
+          journalId: "sciencedirect",
+          journalName: "Journal of Systems and Software",
+          volume: "Vol. 221 · 2026",
+          subject: "Software Engineering",
+          title: "Automated Schema Migration Verification in High-Concurrency Relational Backends",
+          authors: "S. Islam, H. Mahmud",
+          abstract: "Proposes a static and replay-based verification framework for zero-downtime database migrations in FastAPI and SQLite/PostgreSQL services.",
+          highlights: [
+            "Detects lock-escalating DDL statements and nullable constraint mismatches before deployment.",
+            "Replays production query traces against shadow schemas in under 4 seconds."
+          ],
+          fullText: "By analyzing AST diffs of ORM models alongside historical query plans, the verifier flags breaking column renames and unindexed foreign keys prior to rollout.",
+          citation: "Islam, S., & Mahmud, H. (2026). Automated Schema Migration Verification in High-Concurrency Relational Backends. Journal of Systems and Software, 221, 112290."
+        },
+        {
+          id: "art-sd-2",
+          journalId: "sciencedirect",
+          journalName: "Renewable Energy",
+          volume: "Vol. 239 · 2026",
+          subject: "Energy Systems",
+          title: "Bifacial Floating Photovoltaic Arrays on Inland Water Bodies: Thermal & Yield Analysis",
+          authors: "R. Hossain, M. Akter",
+          abstract: "Quantifies evaporative cooling gains and albedo reflection factors for floating solar installations in tropical climates.",
+          highlights: [
+            "Achieves an 11.4% annual energy yield gain over land-mounted fixed-tilt equivalents.",
+            "Reduces surface water evaporation by approximately 32% beneath array footprints."
+          ],
+          fullText: "Experimental pontoon testbeds demonstrate lower module back-sheet temperatures throughout peak afternoon irradiance, extending cell efficiency and conserving reservoir water.",
+          citation: "Hossain, R., & Akter, M. (2026). Bifacial Floating Photovoltaic Arrays on Inland Water Bodies: Thermal & Yield Analysis. Renewable Energy, 239, 121944."
+        },
+        {
+          id: "art-jstor-1",
+          journalId: "jstor",
+          journalName: "The American Economic Review",
+          volume: "Vol. 116, No. 2 · 2026",
+          subject: "Economics",
+          title: "Digital Payment Rails and Smallholder Market Integration in Emerging Economies",
+          authors: "Z. Siddiqui, L. Fernandez",
+          abstract: "Examines how instant mobile settlement systems reduce working-capital friction and price dispersion for rural agricultural traders.",
+          highlights: [
+            "Narrows farm-gate to wholesale price spreads by 14% within 18 months of adoption.",
+            "Increases inventory turnover among women-led micro-enterprises."
+          ],
+          fullText: "Using quasi-experimental district rollout data, this study traces how lower transaction settlement delays expand cross-district trade networks and reduce reliance on informal high-interest credit.",
+          citation: "Siddiqui, Z., & Fernandez, L. (2026). Digital Payment Rails and Smallholder Market Integration in Emerging Economies. The American Economic Review, 116(2), 512–548."
+        },
+        {
+          id: "art-jstor-2",
+          journalId: "jstor",
+          journalName: "Comparative Studies in Society and History",
+          volume: "Vol. 68, No. 1 · 2026",
+          subject: "History & Humanities",
+          title: "Riverine Trade Towns and Print Culture in Nineteenth-Century Bengal",
+          authors: "D. Roy, A. Sen",
+          abstract: "Traces the circulation of vernacular periodicals, textbooks, and civic presses across river-port towns in eastern Bengal.",
+          highlights: [
+            "Maps regional postal and steamer routes that linked district reading rooms to metropolitan presses.",
+            "Analyzes early library societies founded by local educators and jurists."
+          ],
+          fullText: "Drawing on surviving municipal records and vernacular print catalogs, the article reconstructs how riverine connectivity fostered decentralized intellectual hubs and community lending libraries.",
+          citation: "Roy, D., & Sen, A. (2026). Riverine Trade Towns and Print Culture in Nineteenth-Century Bengal. Comparative Studies in Society and History, 68(1), 175–203."
+        },
+        {
+          id: "art-tf-1",
+          journalId: "taylor-francis",
+          journalName: "International Journal of Computer Mathematics",
+          volume: "Vol. 103, Issue 4 · 2026",
+          subject: "Applied Mathematics",
+          title: "Adaptive Krylov Subspace Solvers for Sparse Stiff Differential Systems",
+          authors: "N. Alam, G. Kovács",
+          abstract: "Develops a preconditioned iterative solver tailored to large-scale reaction-diffusion discretizations.",
+          highlights: [
+            "Cuts iteration counts by 41% on ill-conditioned anisotropic meshes.",
+            "Provides rigorous error bounds for adaptive time-step control."
+          ],
+          fullText: "Combining incomplete LU factorization with dynamic subspace recycling accelerates transient simulations while preserving numerical stability across sharp boundary layers.",
+          citation: "Alam, N., & Kovács, G. (2026). Adaptive Krylov Subspace Solvers for Sparse Stiff Differential Systems. International Journal of Computer Mathematics, 103(4), 610–629."
+        },
+        {
+          id: "art-tf-2",
+          journalId: "taylor-francis",
+          journalName: "Educational Review",
+          volume: "Vol. 78, Issue 2 · 2026",
+          subject: "Higher Education",
+          title: "Open Educational Resources and Student Retention in Undergraduate STEM Programs",
+          authors: "T. Begum, M. O'Connor",
+          abstract: "Evaluates academic outcomes across 14 universities adopting zero-cost digital textbooks and open lab manuals.",
+          highlights: [
+            "Day-one textbook access correlates with a 9% reduction in first-year course withdrawal rates.",
+            "Greatest GPA gains observed among first-generation university students."
+          ],
+          fullText: "Longitudinal cohort analysis shows that eliminating textbook procurement delays allows faculty to integrate interactive problem sets from the opening week of semester instruction.",
+          citation: "Begum, T., & O'Connor, M. (2026). Open Educational Resources and Student Retention in Undergraduate STEM Programs. Educational Review, 78(2), 240–258."
+        },
+        {
+          id: "art-emerald-1",
+          journalId: "emerald",
+          journalName: "Library Hi Tech",
+          volume: "Vol. 44, Issue 1 · 2026",
+          subject: "Library & Information Science",
+          title: "Designing Role-Aware Circulation Workflows for Modern Academic Libraries",
+          authors: "S. Khatun, B. Mensah",
+          abstract: "Investigates streamlined borrowing policies, faculty self-checkout rules, and transparent circulation dashboards in university libraries.",
+          highlights: [
+            "Separating faculty loan workflows from student approval queues reduces desk bottlenecks by 58%.",
+            "Real-time availability tracking improves catalog trust and resource turnover."
+          ],
+          fullText: "Case studies across emerging university libraries demonstrate how tailored circulation policies for faculty and students balance collection security with rapid academic access.",
+          citation: "Khatun, S., & Mensah, B. (2026). Designing Role-Aware Circulation Workflows for Modern Academic Libraries. Library Hi Tech, 44(1), 118–135."
+        },
+        {
+          id: "art-emerald-2",
+          journalId: "emerald",
+          journalName: "Journal of Knowledge Management",
+          volume: "Vol. 30, Issue 3 · 2026",
+          subject: "Management",
+          title: "Institutional Repositories and Cross-Departmental Research Collaboration",
+          authors: "I. Haque, C. Weber",
+          abstract: "Studies how open institutional archives accelerate interdisciplinary co-authorship across engineering, business, and humanities faculties.",
+          highlights: [
+            "Open metadata indexing doubles internal dataset reuse across university departments.",
+            "Clear licensing standards encourage early preprint sharing."
+          ],
+          fullText: "Universities that pair centralized digital repositories with departmental curation workflows record significantly higher citation visibility and collaborative grant submissions.",
+          citation: "Haque, I., & Weber, C. (2026). Institutional Repositories and Cross-Departmental Research Collaboration. Journal of Knowledge Management, 30(3), 701–720."
+        }
+      ];
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialJournal = params.get("journal") || "all";
+      let selectedJournal = EJOURNALS.some((j) => j.id === initialJournal) ? initialJournal : "all";
+      let searchQuery = "";
+      let activeModalCitation = "";
+
+      function setSelectedJournal(journalId) {
+        selectedJournal = journalId;
+        const url = new URL(window.location.href);
+        if (journalId === "all") {
+          url.searchParams.delete("journal");
+        } else {
+          url.searchParams.set("journal", journalId);
+        }
+        window.history.replaceState({}, "", url);
+        renderJournalCards();
+        renderFilterPills();
+        renderArticles();
+      }
+
+      function renderJournalCards() {
+        const grid = document.getElementById("journalCardsGrid");
+        grid.innerHTML = EJOURNALS.map((j) => {
+          const isActive = selectedJournal === j.id;
+          return `
+            <button
+              type="button"
+              data-select-journal="${escapeHtml(j.id)}"
+              class="resource-card text-left w-full ${isActive ? "ring-2 ring-ink bg-parchmentDark/60" : ""}"
+            >
+              <span class="resource-symbol">${escapeHtml(j.symbol)}</span>
+              <strong>${escapeHtml(j.name)}</strong>
+              <small>${escapeHtml(j.tagline)}</small>
+              <span class="resource-arrow">${isActive ? "✓" : "→"}</span>
+            </button>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-select-journal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.selectJournal;
+            setSelectedJournal(selectedJournal === id ? "all" : id);
+          });
+        });
+      }
+
+      function renderFilterPills() {
+        const container = document.getElementById("filterPills");
+        const pills = [{ id: "all", name: "All (6)" }, ...EJOURNALS.map((j) => ({ id: j.id, name: j.name }))];
+        container.innerHTML = pills.map((p) => {
+          const active = selectedJournal === p.id;
+          return `
+            <button
+              type="button"
+              data-pill-journal="${escapeHtml(p.id)}"
+              class="text-xs font-mono px-3 py-1.5 rounded border transition ${
+                active
+                  ? "bg-ink text-parchment border-ink"
+                  : "border-ink/20 text-ink hover:bg-parchmentDark"
+              }"
+            >
+              ${escapeHtml(p.name)}
+            </button>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-pill-journal]").forEach((btn) => {
+          btn.addEventListener("click", () => setSelectedJournal(btn.dataset.pillJournal));
+        });
+      }
+
+      function openArticleReader(articleId) {
+        const article = JOURNAL_ARTICLES.find((a) => a.id === articleId);
+        if (!article) return;
+
+        document.getElementById("readerJournalMeta").textContent = `${article.journalName} · ${article.volume} · ${article.subject}`;
+        document.getElementById("readerTitle").textContent = article.title;
+        document.getElementById("readerAuthors").textContent = `By ${article.authors}`;
+        document.getElementById("readerAbstract").textContent = article.abstract;
+        document.getElementById("readerHighlights").innerHTML = article.highlights
+          .map((item) => `<li>${escapeHtml(item)}</li>`)
+          .join("");
+        document.getElementById("readerFullText").textContent = article.fullText;
+        document.getElementById("readerCitation").textContent = article.citation;
+        activeModalCitation = article.citation;
+
+        const modal = document.getElementById("articleReaderModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeArticleReader() {
+        const modal = document.getElementById("articleReaderModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      async function copyText(text, btn) {
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1500);
+        } catch {
+          // Fallback if clipboard permission is blocked
+        }
+      }
+
+      function renderArticles() {
+        const heading = document.getElementById("activeCollectionHeading");
+        const countBadge = document.getElementById("articleCountBadge");
+        const grid = document.getElementById("articlesGrid");
+
+        const activeJournalObj = EJOURNALS.find((j) => j.id === selectedJournal);
+        heading.textContent = activeJournalObj
+          ? `${activeJournalObj.name} — ${activeJournalObj.tagline}`
+          : "All Featured E-Journals";
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = JOURNAL_ARTICLES.filter((art) => {
+          const matchesJournal = selectedJournal === "all" || art.journalId === selectedJournal;
+          if (!matchesJournal) return false;
+          if (!q) return true;
+          return (
+            art.title.toLowerCase().includes(q) ||
+            art.authors.toLowerCase().includes(q) ||
+            art.subject.toLowerCase().includes(q) ||
+            art.journalName.toLowerCase().includes(q) ||
+            art.abstract.toLowerCase().includes(q)
+          );
+        });
+
+        countBadge.textContent = `${filtered.length} article${filtered.length === 1 ? "" : "s"} available`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `<p class="text-sm text-charcoal/60 col-span-full py-6">No matching articles found. Try clearing your search filter.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((art) => `
+          <article class="rounded border border-ink/15 bg-parchment/60 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span class="uppercase tracking-wider text-rust font-semibold">${escapeHtml(art.journalName)}</span>
+                <span class="text-charcoal/60">${escapeHtml(art.volume)}</span>
+              </div>
+
+              <h3 class="font-display text-lg text-ink mt-2 leading-snug">
+                ${escapeHtml(art.title)}
+              </h3>
+
+              <p class="text-xs font-mono text-charcoal/70 mt-1">
+                ${escapeHtml(art.authors)} · <span class="text-ink">${escapeHtml(art.subject)}</span>
+              </p>
+
+              <p class="text-sm text-charcoal/80 mt-3 leading-relaxed">
+                ${escapeHtml(art.abstract)}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-ink/10">
+              <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-ink/5 text-ink">
+                Open Access · KIU
+              </span>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-copy-citation="${escapeHtml(art.id)}"
+                  class="text-xs font-mono border border-ink/20 text-ink px-3 py-1.5 rounded hover:bg-parchmentDark transition"
+                >
+                  Cite
+                </button>
+                <button
+                  type="button"
+                  data-read-article="${escapeHtml(art.id)}"
+                  class="text-xs font-mono bg-ink text-parchment px-3 py-1.5 rounded hover:bg-ink/90 transition"
+                >
+                  Read paper
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-read-article]").forEach((btn) => {
+          btn.addEventListener("click", () => openArticleReader(btn.dataset.readArticle));
+        });
+
+        grid.querySelectorAll("[data-copy-citation]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const art = JOURNAL_ARTICLES.find((a) => a.id === btn.dataset.copyCitation);
+            if (art) copyText(art.citation, btn);
+          });
+        });
+      }
+
+      document.getElementById("journalSearchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderArticles();
+      });
+
+      document.getElementById("closeReaderBtn").addEventListener("click", closeArticleReader);
+      document.getElementById("articleReaderModal").addEventListener("click", (e) => {
+        if (e.target.id === "articleReaderModal") closeArticleReader();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeArticleReader();
+      });
+      document.getElementById("modalCopyCitationBtn").addEventListener("click", (e) => {
+        if (activeModalCitation) copyText(activeModalCitation, e.currentTarget);
+      });
+
+      renderJournalCards();
+      renderFilterPills();
+      renderArticles();
+    </script>
+
+</body>
+</html>

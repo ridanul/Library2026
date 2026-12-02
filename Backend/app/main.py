@@ -1341,6 +1341,65 @@ def frontend_resources_page():
     return _serve_frontend_page("resources.html")
 
 
+@app.get("/api/ebooks/download")
+async def stream_open_ebook(url: str = Query(...), filename: str = Query("ebook.pdf")):
+    from urllib.parse import urlparse
+    import httpx
+    from fastapi.responses import StreamingResponse
+
+    allowed_hosts = {
+        "greenteapress.com",
+        "www.cs.cornell.edu",
+        "mml-book.github.io",
+        "hefferon.net",
+        "www.people.vcu.edu",
+        "www.ibiblio.org",
+        "www.lightandmatter.com",
+        "www.mcafee.cc",
+        "socialsciences.mcmaster.ca",
+        "assets.openstax.org",
+        "www.gutenberg.org",
+    }
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
+        raise HTTPException(status_code=400, detail="Unsupported open-access e-book source.")
+
+    safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", filename or "ebook.pdf")
+    if not safe_name.lower().endswith(".pdf"):
+        safe_name += ".pdf"
+
+    client = httpx.AsyncClient(follow_redirects=True, timeout=30.0)
+    req = client.build_request("GET", url)
+    upstream = await client.send(req, stream=True)
+    if upstream.status_code != 200:
+        await upstream.aclose()
+        await client.aclose()
+        raise HTTPException(status_code=502, detail="Could not retrieve e-book PDF from upstream repository.")
+
+    async def iter_pdf():
+        try:
+            async for chunk in upstream.aiter_bytes(chunk_size=65536):
+                yield chunk
+        finally:
+            await upstream.aclose()
+            await client.aclose()
+
+    return StreamingResponse(
+        iter_pdf(),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{safe_name}"'},
+    )
+
+
+@app.get("/ebooks.html")
+def frontend_ebooks_page():
+    return _serve_frontend_page("ebooks.html")
+
+
+@app.get("/ejournals.html")
+def frontend_ejournals_page():
+    return _serve_frontend_page("ejournals.html")
+    
 @app.get("/notices.html")
 def frontend_notices_page():
     return _serve_frontend_page("notices.html")

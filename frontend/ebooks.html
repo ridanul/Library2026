@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Books | KIU Library</title>
+
+    <link rel="icon" href="./kiu_logo.png">
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="nav-container">
+
+            <div class="brand">
+
+                <a href="index.html" class="brand-home">
+                    <img
+                        src="./kiu_logo.png"
+                        alt="Kishoreganj University Logo"
+                    >
+
+                    <div class="brand-text">
+                        <span class="brand-title">
+                            KIU Library
+                        </span>
+                    </div>
+                </a>
+
+                <div class="brand-subtitle">
+
+                    <button
+                        type="button"
+                        class="brand-link"
+                        data-info="knowledge"
+                    >
+                        Knowledge
+                    </button>
+
+                    <span>·</span>
+
+                    <button
+                        type="button"
+                        class="brand-link"
+                        data-info="information"
+                    >
+                        Information
+                    </button>
+
+                    <span>·</span>
+
+                    <button
+                        type="button"
+                        class="brand-link"
+                        data-info="understanding"
+                    >
+                        Understanding
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <nav id="mainNav" class="main-nav">
+
+                <a href="index.html">Home</a>
+
+                <a href="services.html">Services</a>
+
+                <a href="resources.html">Resources</a>
+
+                <a href="notices.html">Notices</a>
+
+                <a href="contact.html">Contact</a>
+
+                <a
+                    href="login.html"
+                    class="nav-login"
+                    id="authNavLink"
+                >
+                    Sign in
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- E-BOOKS PAGE -->
+    <main>
+        <section class="resources-section">
+            <div class="section-container">
+
+                <div class="mb-4">
+                    <a href="resources.html" class="text-xs font-mono uppercase tracking-wider text-charcoal/70 hover:text-ink transition">
+                        ← Back to Digital Resources
+                    </a>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">
+                            FREE &amp; OPENLY LICENSED
+                        </span>
+
+                        <h1>
+                            E-Books Library
+                        </h1>
+                    </div>
+
+                    <p>
+                        Download full peer-reviewed university textbooks and classic editions in PDF
+                        with one click—free for all students and faculty.
+                    </p>
+                </div>
+
+                <!-- 6 SUBJECT COLLECTIONS -->
+                <div class="resource-category">
+                    <div class="resource-category-title">
+                        <span>E-BOOK COLLECTIONS</span>
+                        <small>Select a subject to filter downloadable books</small>
+                    </div>
+
+                    <div id="ebookCategoryGrid" class="resource-grid"></div>
+                </div>
+
+                <!-- FILTER PILLS & SEARCH -->
+                <div class="mt-8 rounded border border-ink/15 bg-parchment/70 p-4 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+                    <div class="flex flex-wrap items-center gap-2" id="ebookFilterPills"></div>
+
+                    <div class="flex items-center gap-2 w-full md:w-80">
+                        <input
+                            id="ebookSearchInput"
+                            type="search"
+                            placeholder="Search book title, author, topic..."
+                            class="w-full rounded border border-ink/20 bg-white px-3 py-2 text-sm text-ink placeholder:text-charcoal/40 focus:outline-none focus:border-ink"
+                        >
+                    </div>
+                </div>
+
+                <!-- E-BOOKS GRID -->
+                <div class="mt-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 id="activeCategoryHeading" class="font-display text-xl text-ink">
+                            All Free E-Books
+                        </h2>
+                        <span id="ebookCountBadge" class="text-xs font-mono text-charcoal/60"></span>
+                    </div>
+
+                    <div id="ebooksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+    <!-- BOOK DETAILS / CHAPTER PREVIEW MODAL -->
+    <div
+        id="ebookPreviewModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="previewTitle"
+    >
+        <div class="w-full max-w-xl max-h-[88vh] overflow-y-auto rounded border border-ink/20 bg-parchment p-6 shadow-xl">
+            <div class="flex items-start justify-between gap-4 border-b border-ink/10 pb-4">
+                <div>
+                    <span id="previewMeta" class="text-xs font-mono uppercase tracking-wider text-rust"></span>
+                    <h3 id="previewTitle" class="font-display text-2xl text-ink mt-1"></h3>
+                    <p id="previewAuthor" class="text-sm text-charcoal/70 mt-1"></p>
+                </div>
+
+                <button
+                    id="closePreviewBtn"
+                    type="button"
+                    class="rounded border border-ink/20 px-3 py-1 text-xs font-mono text-ink hover:bg-parchmentDark transition"
+                >
+                    Close
+                </button>
+            </div>
+
+            <div class="mt-4 space-y-4 text-sm leading-relaxed text-charcoal">
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1">Book Summary</h4>
+                    <p id="previewDescription"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1">Contents Overview</h4>
+                    <ul id="previewChapters" class="list-disc pl-5 space-y-1"></ul>
+                </div>
+
+                <div class="pt-3 border-t border-ink/10 flex flex-wrap items-center justify-between gap-3">
+                    <span id="previewFileInfo" class="text-xs font-mono text-charcoal/60"></span>
+                    <button
+                        id="modalDownloadBtn"
+                        type="button"
+                        class="text-xs font-mono bg-ink text-parchment px-4 py-2 rounded hover:bg-ink/90 transition"
+                    >
+                        ↓ Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden iframe keeps the user on ebooks.html while browser saves the PDF -->
+    <iframe id="pdfDownloadFrame" name="pdfDownloadFrame" class="hidden" title="PDF Download"></iframe>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <div class="footer-logo">
+                        <img src="./kiu_logo.png" alt="KIU">
+                    </div>
+
+                    <div>
+                        <h3>KIU Library</h3>
+
+                        <p>
+                            Knowledge · Information · Understanding
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="footer-description">
+                    Providing access to knowledge and information
+                    resources for the Kishoreganj University community.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="notices.html">Notices</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Account</h4>
+
+                <a href="login.html">Sign in</a>
+                <a href="dashboard.html">My Library</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Contact</h4>
+
+                <a href="mailto:library@kiu.ac.bd">
+                    library@kiu.ac.bd
+                </a>
+
+                <span>
+                    02-9988 32221
+                </span>
+
+                <span>
+                    Kishoreganj, Bangladesh
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 Kishoreganj University Library
+            </span>
+
+            <span>
+                All rights reserved.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+      const EBOOK_CATEGORIES = [
+        {
+          id: "computer-science",
+          symbol: "CS",
+          name: "Computer Science",
+          tagline: "Python, data structures & data science"
+        },
+        {
+          id: "mathematics",
+          symbol: "MATH",
+          name: "Mathematics",
+          tagline: "Linear algebra, proofs & ML math"
+        },
+        {
+          id: "engineering",
+          symbol: "ENG",
+          name: "Engineering",
+          tagline: "Electric circuits & signal processing"
+        },
+        {
+          id: "science",
+          symbol: "SCI",
+          name: "Pure Sciences",
+          tagline: "Newtonian & calculus-based physics"
+        },
+        {
+          id: "business",
+          symbol: "BUS",
+          name: "Business & Economics",
+          tagline: "Economic analysis & statistics"
+        },
+        {
+          id: "humanities",
+          symbol: "LIT",
+          name: "Literature & Humanities",
+          tagline: "Philosophy & classic works"
+        }
+      ];
+
+      // Direct official URLs to free, openly licensed textbooks (no local PDF storage needed)
+      const EBOOKS = [
+        {
+          id: "eb-cs-1",
+          category: "computer-science",
+          categoryLabel: "Computer Science",
+          title: "Think Python: How to Think Like a Computer Scientist",
+          author: "Allen B. Downey",
+          edition: "2nd Edition",
+          license: "CC BY-NC 3.0",
+          filename: "Think-Python-2nd-Edition.pdf",
+          pdfUrl: "https://greenteapress.com/thinkpython2/thinkpython2.pdf",
+          description: "Hands-on introduction to Python programming, functions, recursion, data structures, object-oriented design, and debugging.",
+          chapters: [
+            "Variables, Expressions, Statements & Functions",
+            "Conditionals, Recursion & Iteration",
+            "Strings, Lists, Dictionaries & Tuples",
+            "Files, Classes, Objects & Inheritance"
+          ]
+        },
+        {
+          id: "eb-cs-2",
+          category: "computer-science",
+          categoryLabel: "Computer Science",
+          title: "Think Data Structures: Algorithms and Information Retrieval",
+          author: "Allen B. Downey",
+          edition: "1st Edition",
+          license: "CC BY-NC-SA 3.0",
+          filename: "Think-Data-Structures.pdf",
+          pdfUrl: "https://greenteapress.com/thinkdast/thinkdast.pdf",
+          description: "Practical guide to algorithm analysis, linked lists, hash maps, tree traversal, and building a web search indexer.",
+          chapters: [
+            "Interfaces, Analysis of Algorithms & ArrayList",
+            "Linked Lists, Stacks & Tree Traversal",
+            "Hashing, HashMap & Sorting Algorithms",
+            "Indexing & Information Retrieval"
+          ]
+        },
+        {
+          id: "eb-cs-3",
+          category: "computer-science",
+          categoryLabel: "Computer Science",
+          title: "Foundations of Data Science",
+          author: "Avrim Blum, John Hopcroft & Ravindran Kannan",
+          edition: "Open Edition",
+          license: "Free Educational License",
+          filename: "Foundations-of-Data-Science.pdf",
+          pdfUrl: "https://www.cs.cornell.edu/jeh/book.pdf",
+          description: "University textbook covering high-dimensional geometry, singular value decomposition, random walks, machine learning, and graph algorithms.",
+          chapters: [
+            "High-Dimensional Space & Best-Fit Subspaces (SVD)",
+            "Random Walks & Markov Chains",
+            "Machine Learning & VC-Dimension",
+            "Streaming, Sketching & Massive Graph Algorithms"
+          ]
+        },
+        {
+          id: "eb-math-1",
+          category: "mathematics",
+          categoryLabel: "Mathematics",
+          title: "Mathematics for Machine Learning",
+          author: "Marc Peter Deisenroth, A. Aldo Faisal & Cheng Soon Ong",
+          edition: "Cambridge Open Edition",
+          license: "Free Educational License",
+          filename: "Mathematics-for-Machine-Learning.pdf",
+          pdfUrl: "https://mml-book.github.io/book/mml-book.pdf",
+          description: "Self-contained mathematical foundation covering linear algebra, analytic geometry, matrix decompositions, vector calculus, and optimization.",
+          chapters: [
+            "Linear Algebra & Analytic Geometry",
+            "Matrix Decompositions & Vector Calculus",
+            "Probability, Distributions & Continuous Optimization",
+            "Linear Regression, PCA, GMMs & SVMs"
+          ]
+        },
+        {
+          id: "eb-math-2",
+          category: "mathematics",
+          categoryLabel: "Mathematics",
+          title: "Linear Algebra",
+          author: "Jim Hefferon",
+          edition: "4th Edition",
+          license: "CC BY-SA 2.5 / GNU FDL",
+          filename: "Linear-Algebra-Hefferon.pdf",
+          pdfUrl: "https://hefferon.net/linearalgebra/book.pdf",
+          description: "Complete undergraduate linear algebra text with Gauss-Jordan reduction, vector spaces, linear maps, determinants, and eigenvalues.",
+          chapters: [
+            "Linear Systems & Gauss-Jordan Reduction",
+            "Vector Spaces & Subspaces",
+            "Maps Between Spaces & Determinants",
+            "Similarity, Eigenvalues & Eigenvectors"
+          ]
+        },
+        {
+          id: "eb-math-3",
+          category: "mathematics",
+          categoryLabel: "Mathematics",
+          title: "Book of Proof",
+          author: "Richard Hammack",
+          edition: "3rd Edition",
+          license: "CC BY-ND",
+          filename: "Book-of-Proof-3rd-Edition.pdf",
+          pdfUrl: "https://www.people.vcu.edu/~rhammack/BookOfProof/Main.pdf",
+          description: "Bridge course to higher mathematics covering sets, logic, direct proof, contrapositive, contradiction, induction, relations, and cardinality.",
+          chapters: [
+            "Sets, Logic & Counting",
+            "Direct Proof, Contrapositive & Contradiction",
+            "Mathematical Induction & Relations",
+            "Functions & Cardinality of Sets"
+          ]
+        },
+        {
+          id: "eb-eng-1",
+          category: "engineering",
+          categoryLabel: "Engineering",
+          title: "Lessons In Electric Circuits: Volume I – DC",
+          author: "Tony R. Kuphaldt",
+          edition: "Open Edition",
+          license: "Design Science License",
+          filename: "Lessons-In-Electric-Circuits-DC.pdf",
+          pdfUrl: "https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC.pdf",
+          description: "Comprehensive DC circuit textbook covering Ohm's law, series-parallel networks, Kirchhoff's laws, network theorems, capacitors, and inductors.",
+          chapters: [
+            "Basic Concepts of Electricity & Ohm's Law",
+            "Series & Parallel DC Circuits",
+            "Kirchhoff's Laws & Network Analysis Theorems",
+            "Magnetism, Capacitors & Inductors"
+          ]
+        },
+        {
+          id: "eb-eng-2",
+          category: "engineering",
+          categoryLabel: "Engineering",
+          title: "Think DSP: Digital Signal Processing in Python",
+          author: "Allen B. Downey",
+          edition: "1st Edition",
+          license: "CC BY-NC 3.0",
+          filename: "Think-DSP.pdf",
+          pdfUrl: "https://greenteapress.com/thinkdsp/thinkdsp.pdf",
+          description: "Computational introduction to periodic signals, harmonics, spectral decomposition, Discrete Fourier Transform, filtering, and convolution.",
+          chapters: [
+            "Sounds, Signals & Harmonics",
+            "Non-Periodic Signals & Spectrograms",
+            "Noise, Autocorrelation & Discrete Cosine Transform",
+            "Discrete Fourier Transform, Filtering & Convolution"
+          ]
+        },
+        {
+          id: "eb-sci-1",
+          category: "science",
+          categoryLabel: "Pure Sciences",
+          title: "Light and Matter: Newtonian Physics",
+          author: "Benjamin Crowell",
+          edition: "Open Edition",
+          license: "CC BY-SA 3.0",
+          filename: "Light-and-Matter-Physics.pdf",
+          pdfUrl: "https://www.lightandmatter.com/lm.pdf",
+          description: "Introductory physics textbook covering kinematics, Newton's laws, conservation of energy and momentum, vibrations, optics, and electromagnetism.",
+          chapters: [
+            "Motion in One and Three Dimensions",
+            "Force, Newton's Laws & Conservation Laws",
+            "Vibrations, Waves & Geometrical Optics",
+            "Electricity, Magnetism & Modern Physics"
+          ]
+        },
+        {
+          id: "eb-sci-2",
+          category: "science",
+          categoryLabel: "Pure Sciences",
+          title: "Simple Nature: Calculus-Based Physics",
+          author: "Benjamin Crowell",
+          edition: "Open Edition",
+          license: "CC BY-SA 3.0",
+          filename: "Simple-Nature-Calculus-Physics.pdf",
+          pdfUrl: "https://www.lightandmatter.com/simple.pdf",
+          description: "Calculus-based university physics covering mechanics, thermodynamics, Maxwell's equations, relativity, and quantum mechanics.",
+          chapters: [
+            "Conservation of Mass, Energy & Momentum",
+            "Thermodynamics & Statistical Mechanics",
+            "Electromagnetism & Maxwell's Equations",
+            "Special Relativity & Quantum Physics"
+          ]
+        },
+        {
+          id: "eb-bus-1",
+          category: "business",
+          categoryLabel: "Business & Economics",
+          title: "Introduction to Economic Analysis",
+          author: "R. Preston McAfee",
+          edition: "Caltech Open Edition",
+          license: "CC BY",
+          filename: "Introduction-to-Economic-Analysis.pdf",
+          pdfUrl: "https://www.mcafee.cc/Introecon/IEA.pdf",
+          description: "University economics text covering supply and demand, consumer theory, production, monopoly, game theory, and welfare economics.",
+          chapters: [
+            "Supply, Demand & Market Equilibrium",
+            "Consumer Theory & Theory of the Firm",
+            "Monopoly, Oligopoly & Game Theory",
+            "Information Economics & Public Goods"
+          ]
+        },
+        {
+          id: "eb-bus-2",
+          category: "business",
+          categoryLabel: "Business & Economics",
+          title: "Think Stats: Exploratory Data Analysis",
+          author: "Allen B. Downey",
+          edition: "2nd Edition",
+          license: "CC BY-NC 3.0",
+          filename: "Think-Stats-2nd-Edition.pdf",
+          pdfUrl: "https://greenteapress.com/thinkstats2/thinkstats2.pdf",
+          description: "Applied probability and statistics covering distributions, hypothesis testing, correlation, regression, and time-series analysis.",
+          chapters: [
+            "Exploratory Data Analysis & Distributions",
+            "Probability Mass & Cumulative Distribution Functions",
+            "Estimation, Hypothesis Testing & Correlation",
+            "Linear Least Squares, Regression & Survival Analysis"
+          ]
+        },
+        {
+          id: "eb-hum-1",
+          category: "humanities",
+          categoryLabel: "Literature & Humanities",
+          title: "On Liberty",
+          author: "John Stuart Mill",
+          edition: "Classic University Edition",
+          license: "Public Domain",
+          filename: "On-Liberty-John-Stuart-Mill.pdf",
+          pdfUrl: "https://socialsciences.mcmaster.ca/econ/ugcm/3ll3/mill/liberty.pdf",
+          description: "Foundational philosophical treatise on individual liberty, freedom of thought and expression, and the limits of authority.",
+          chapters: [
+            "Chapter I: Introductory",
+            "Chapter II: Of the Liberty of Thought and Discussion",
+            "Chapter III: Of Individuality as One of the Elements of Well-Being",
+            "Chapter IV & V: Limits to Authority & Applications"
+          ]
+        },
+        {
+          id: "eb-hum-2",
+          category: "humanities",
+          categoryLabel: "Literature & Humanities",
+          title: "The Art of War",
+          author: "Sun Tzu (Translated by Lionel Giles)",
+          edition: "Public Domain Edition",
+          license: "Public Domain",
+          filename: "The-Art-of-War-Sun-Tzu.pdf",
+          pdfUrl: "https://www.ibiblio.org/ml/libri/s/SunTzu_ArtWar_p.pdf",
+          description: "Classic treatise on strategy, planning, leadership, adaptability, and organizational decision-making.",
+          chapters: [
+            "Laying Plans & Waging War",
+            "Attack by Stratagem & Tactical Dispositions",
+            "Energy, Weak Points & Maneuvering",
+            "Terrain, Nine Situations & Intelligence"
+          ]
+        }
+      ];
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getDownloadProxyBase() {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          return `${window.location.origin}/api`;
+        }
+        return "http://127.0.0.1:8000/api";
+      }
+
+      async function downloadEbook(bookId, btnEl = null) {
+        const book = EBOOKS.find((b) => b.id === bookId);
+        if (!book) return;
+
+        const originalLabel = btnEl ? btnEl.textContent : "";
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = "Downloading...";
+        }
+
+        const proxyUrl = `${getDownloadProxyBase()}/ebooks/download?url=${encodeURIComponent(book.pdfUrl)}&filename=${encodeURIComponent(book.filename)}`;
+
+        try {
+          const res = await fetch(proxyUrl);
+          if (!res.ok) {
+            throw new Error(`Proxy returned HTTP ${res.status}`);
+          }
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.download = book.filename;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+
+          if (btnEl) {
+            btnEl.textContent = "Downloaded ✓";
+          }
+        } catch (err) {
+          window.open(book.pdfUrl, "_blank", "noopener,noreferrer");
+          if (btnEl) {
+            btnEl.textContent = "Opened PDF ↗";
+          }
+        } finally {
+          if (btnEl) {
+            setTimeout(() => {
+              btnEl.textContent = originalLabel;
+              btnEl.disabled = false;
+            }, 2000);
+          }
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialCat = params.get("category") || "all";
+      let selectedCategory = EBOOK_CATEGORIES.some((c) => c.id === initialCat) ? initialCat : "all";
+      let searchQuery = "";
+      let activePreviewBookId = null;
+
+      function setSelectedCategory(categoryId) {
+        selectedCategory = categoryId;
+        const url = new URL(window.location.href);
+        if (categoryId === "all") {
+          url.searchParams.delete("category");
+        } else {
+          url.searchParams.set("category", categoryId);
+        }
+        window.history.replaceState({}, "", url);
+        renderCategoryCards();
+        renderFilterPills();
+        renderEbooks();
+      }
+
+      function renderCategoryCards() {
+        const grid = document.getElementById("ebookCategoryGrid");
+        grid.innerHTML = EBOOK_CATEGORIES.map((c) => {
+          const isActive = selectedCategory === c.id;
+          return `
+            <button
+              type="button"
+              data-select-category="${escapeHtml(c.id)}"
+              class="resource-card text-left w-full ${isActive ? "ring-2 ring-ink bg-parchmentDark/60" : ""}"
+            >
+              <span class="resource-symbol">${escapeHtml(c.symbol)}</span>
+              <strong>${escapeHtml(c.name)}</strong>
+              <small>${escapeHtml(c.tagline)}</small>
+              <span class="resource-arrow">${isActive ? "✓" : "→"}</span>
+            </button>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-select-category]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.selectCategory;
+            setSelectedCategory(selectedCategory === id ? "all" : id);
+          });
+        });
+      }
+
+      function renderFilterPills() {
+        const container = document.getElementById("ebookFilterPills");
+        const pills = [{ id: "all", name: "All Subjects" }, ...EBOOK_CATEGORIES.map((c) => ({ id: c.id, name: c.name }))];
+        container.innerHTML = pills.map((p) => {
+          const active = selectedCategory === p.id;
+          return `
+            <button
+              type="button"
+              data-pill-category="${escapeHtml(p.id)}"
+              class="text-xs font-mono px-3 py-1.5 rounded border transition ${
+                active
+                  ? "bg-ink text-parchment border-ink"
+                  : "border-ink/20 text-ink hover:bg-parchmentDark"
+              }"
+            >
+              ${escapeHtml(p.name)}
+            </button>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-pill-category]").forEach((btn) => {
+          btn.addEventListener("click", () => setSelectedCategory(btn.dataset.pillCategory));
+        });
+      }
+
+      function openPreviewModal(bookId) {
+        const book = EBOOKS.find((b) => b.id === bookId);
+        if (!book) return;
+
+        activePreviewBookId = book.id;
+        document.getElementById("previewMeta").textContent = `${book.categoryLabel} · ${book.edition}`;
+        document.getElementById("previewTitle").textContent = book.title;
+        document.getElementById("previewAuthor").textContent = `By ${book.author}`;
+        document.getElementById("previewDescription").textContent = book.description;
+        document.getElementById("previewChapters").innerHTML = book.chapters
+          .map((ch) => `<li>${escapeHtml(ch)}</li>`)
+          .join("");
+        document.getElementById("previewFileInfo").textContent = `PDF · ${book.license}`;
+
+        const modal = document.getElementById("ebookPreviewModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closePreviewModal() {
+        const modal = document.getElementById("ebookPreviewModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function renderEbooks() {
+        const heading = document.getElementById("activeCategoryHeading");
+        const countBadge = document.getElementById("ebookCountBadge");
+        const grid = document.getElementById("ebooksGrid");
+
+        const activeCatObj = EBOOK_CATEGORIES.find((c) => c.id === selectedCategory);
+        heading.textContent = activeCatObj
+          ? `${activeCatObj.name} — Free PDF E-Books`
+          : "All Free E-Books";
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = EBOOKS.filter((book) => {
+          const matchesCategory = selectedCategory === "all" || book.category === selectedCategory;
+          if (!matchesCategory) return false;
+          if (!q) return true;
+          return (
+            book.title.toLowerCase().includes(q) ||
+            book.author.toLowerCase().includes(q) ||
+            book.categoryLabel.toLowerCase().includes(q) ||
+            book.description.toLowerCase().includes(q)
+          );
+        });
+
+        countBadge.textContent = `${filtered.length} e-book${filtered.length === 1 ? "" : "s"} available`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `<p class="text-sm text-charcoal/60 col-span-full py-6">No matching e-books found. Try clearing your search filter.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((book) => `
+          <article class="rounded border border-ink/15 bg-parchment/60 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                <span class="uppercase tracking-wider text-rust font-semibold">${escapeHtml(book.categoryLabel)}</span>
+                <span class="text-charcoal/60">${escapeHtml(book.license)}</span>
+              </div>
+
+              <h3 class="font-display text-lg text-ink mt-2 leading-snug">
+                ${escapeHtml(book.title)}
+              </h3>
+
+              <p class="text-xs font-mono text-charcoal/70 mt-1">
+                ${escapeHtml(book.author)} · ${escapeHtml(book.edition)}
+              </p>
+
+              <p class="text-sm text-charcoal/80 mt-3 leading-relaxed">
+                ${escapeHtml(book.description)}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-ink/10">
+              <button
+                type="button"
+                data-preview-ebook="${escapeHtml(book.id)}"
+                class="text-xs font-mono border border-ink/20 text-ink px-3 py-1.5 rounded hover:bg-parchmentDark transition"
+              >
+                Contents
+              </button>
+
+              <button
+                type="button"
+                data-download-ebook="${escapeHtml(book.id)}"
+                class="text-xs font-mono bg-ink text-parchment px-3.5 py-1.5 rounded hover:bg-ink/90 transition"
+              >
+                ↓ Download PDF
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-preview-ebook]").forEach((btn) => {
+          btn.addEventListener("click", () => openPreviewModal(btn.dataset.previewEbook));
+        });
+
+        grid.querySelectorAll("[data-download-ebook]").forEach((btn) => {
+          btn.addEventListener("click", () => downloadEbook(btn.dataset.downloadEbook, btn));
+        });
+      }
+
+      document.getElementById("ebookSearchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderEbooks();
+      });
+
+      document.getElementById("closePreviewBtn").addEventListener("click", closePreviewModal);
+      document.getElementById("ebookPreviewModal").addEventListener("click", (e) => {
+        if (e.target.id === "ebookPreviewModal") closePreviewModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closePreviewModal();
+      });
+      document.getElementById("modalDownloadBtn").addEventListener("click", (e) => {
+        if (activePreviewBookId) downloadEbook(activePreviewBookId, e.currentTarget);
+      });
+
+      renderCategoryCards();
+      renderFilterPills();
+      renderEbooks();
+    </script>
+
+</body>
+</html>
