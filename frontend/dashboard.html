@@ -6,23 +6,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KiU Library — Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
-	<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          ink: '#000000', parchment: '#F3EDE1', parchmentDark: '#E8DFCC',
-          brass: '#B8894A', sage: '#6B7F6E', rust: '#A8442E', charcoal: '#2E2B28',
-        },
-        fontFamily: {
-          display: ['Fraunces', 'serif'],
-          mono: ['IBM Plex Mono', 'monospace'],
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#000000', parchment: '#F3EDE1', parchmentDark: '#E8DFCC',
+            brass: '#B8894A', sage: '#6B7F6E', rust: '#A8442E', charcoal: '#2E2B28',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
         },
       },
-    },
-  };
-</script>
+    };
+  </script>
   <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Override any multi-column grid on .catalog-panel in css/styles.css */
+    #view-browse.catalog-panel:not(.hidden) {
+      display: block !important;
+    }
+  </style>
 </head>
 
 <body class="dashboard-atmosphere min-h-screen flex flex-col">
@@ -51,8 +57,8 @@
             <p class="text-sm font-medium leading-tight text-ink" id="headerUserName">—</p>
             <p class="font-mono uppercase tracking-wide text-brass" id="headerUserRole">—</p>
             <p id="headerUserFine" class="hidden font-mono text-[11px] font-semibold text-rust mt-0.5">
-    Fine: ৳0.00
-  </p>
+              Fine: ৳0.00
+            </p>
           </div>
           <button id="profileBtn"
             class="text-[8px] sm:text-sm font-mono border border-ink/20 rounded px-2 py-1 sm:px-3 sm:py-2 hover:bg-parchmentDark transition">Profile</button>
@@ -65,14 +71,14 @@
 
   <!-- Main Container -->
   <div class="dashboard-shell flex flex-1 min-h-0 relative">
-    
+
     <!-- Mobile sidebar overlay -->
     <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden sm:hidden"></div>
-    
+
     <!-- Sidebar navigation -->
     <nav id="sidebar"
       class="fixed inset-y-0 left-0 z-30 w-64 bg-white border-r border-ink/10 shadow-lg transform -translate-x-full transition-transform duration-300 ease-in-out sm:static sm:translate-x-0 sm:w-48 sm:shrink-0 sm:shadow-none sm:border-r sm:bg-white/50">
-      
+
       <!-- Mobile Sidebar Header -->
       <div class="sm:hidden flex items-center justify-between p-4 border-b border-ink/10">
         <span class="font-display text-lg font-bold text-ink">Menu</span>
@@ -98,11 +104,11 @@
     </nav>
 
     <!-- Main Content Wrapper -->
-    <div class="flex-1 flex flex-col min-w-0 " >
-      <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full ">
-        
+    <div class="flex-1 flex flex-col min-w-0">
+      <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
+
         <!-- BROWSE VIEW -->
-        <section id="view-browse" class="view-panel catalog-panel rounded-lg p-5 sm:p-8 border border-ink/10 shadow-md ">
+        <section id="view-browse" class="view-panel catalog-panel rounded-lg p-5 sm:p-8 border border-ink/10 shadow-md">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
               <p class="font-mono text-xs tracking-[0.2em] text-brass uppercase mb-1">Card Catalog</p>
@@ -110,47 +116,41 @@
             </div>
           </div>
 
-          <div class="flex flex-col lg:flex-row gap-3 mb-6">
-  <input id="searchInput" type="text"
-    placeholder="Search by title, author, or ISBN…"
-    class="flex-1 border border-ink/15 rounded px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass" />
+          <!-- Search upper, 5 filters lower -->
+          <div class="flex flex-col gap-3 mb-6 w-full">
+            <input id="searchInput" type="text"
+              placeholder="Search by title, author, or ISBN…"
+              class="w-full border border-ink/15 rounded px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass" />
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 ">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 w-full">
+              <select id="authorFilter"
+                class="w-full min-w-0 text-sm border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
+                <option value="">All authors</option>
+              </select>
 
-    <!-- Author -->
-    <select id="authorFilter"
-      class="border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
-      <option value="">All authors</option>
-    </select>
+              <select id="genreFilter"
+                class="w-full min-w-0 text-sm border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
+                <option value="">All genres</option>
+              </select>
 
-    <!-- Genre -->
-    <select id="genreFilter"
-      class="border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
-      <option value="">All genres</option>
-    </select>
+              <select id="departmentFilter"
+                class="w-full min-w-0 text-sm border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
+                <option value="">All departments</option>
+              </select>
 
-    <!-- Department -->
-    <select id="departmentFilter"
-      class="border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
-      <option value="">All departments</option>
-    </select>
+              <select id="sessionFilter"
+                class="w-full min-w-0 text-sm border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
+                <option value="">All sessions</option>
+              </select>
 
-    <!-- Session -->
-    <select id="sessionFilter"
-      class="border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
-      <option value="">All sessions</option>
-    </select>
-
-    <!-- Category -->
-    <select id="categoryFilter"
-      class="border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
-      <option value="">Academic &amp; non-academic</option>
-      <option value="academic">Academic</option>
-      <option value="non-academic">Non-academic</option>
-    </select>
-
-  </div>
-</div>
+              <select id="categoryFilter"
+                class="w-full min-w-0 text-sm border border-ink/15 rounded px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brass">
+                <option value="">Academic &amp; non-academic</option>
+                <option value="academic">Academic</option>
+                <option value="non-academic">Non-academic</option>
+              </select>
+            </div>
+          </div>
 
           <div id="bookGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
           <p id="bookEmpty" class="hidden text-center text-charcoal/50 font-mono text-sm py-12">No books match that search.</p>
@@ -172,21 +172,22 @@
           <p id="recEmpty" class="hidden text-center text-charcoal/50 font-mono text-sm py-12">Add a few interests to get personalized picks.</p>
         </section>
 
-        <!-- NOTIFICATIONS VIEW -->
+        <!-- BORROWED VIEW -->
         <section id="view-borrowed" class="view-panel hidden bg-white rounded-lg p-5 sm:p-8 border border-ink/10 shadow-md">
           <p class="font-mono text-xs tracking-[0.2em] text-brass uppercase mb-1">Your loans</p>
           <h1 class="font-display text-3xl text-ink mb-6">Borrowed books</h1>
           <div id="myBorrowsList" class="space-y-3 max-w-3xl"></div>
           <div id="userFineBanner" class="hidden border border-rust/30 bg-rust/5 rounded-lg px-4 py-3 text-right">
-      <p class="font-mono text-[10px] uppercase tracking-wider text-rust">Outstanding Fines</p>
-      <p id="userTotalFine" class="font-display text-2xl font-bold text-rust">৳0.00</p>
-    </div>
-        <div id="myFinesWrap" class="hidden mb-6 max-w-3xl">
-    <h2 class="font-mono text-xs uppercase tracking-wide text-charcoal/60 mb-2">Fine Breakdown</h2>
-    <div id="myFinesList" class="space-y-2"></div>
-  </div>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-rust">Outstanding Fines</p>
+            <p id="userTotalFine" class="font-display text-2xl font-bold text-rust">৳0.00</p>
+          </div>
+          <div id="myFinesWrap" class="hidden mb-6 max-w-3xl">
+            <h2 class="font-mono text-xs uppercase tracking-wide text-charcoal/60 mb-2">Fine Breakdown</h2>
+            <div id="myFinesList" class="space-y-2"></div>
+          </div>
         </section>
 
+        <!-- ADMIN BORROWED VIEW -->
         <section id="view-admin-borrowed" class="view-panel hidden bg-white rounded-lg p-5 sm:p-8 border border-ink/10 shadow-md">
           <p class="font-mono text-xs tracking-[0.2em] text-brass uppercase mb-1">Circulation Desk</p>
           <h1 class="font-display text-3xl text-ink mb-6">All borrowed books</h1>
@@ -330,37 +331,6 @@
             <div id="pendingReviewsList" class="space-y-2"></div>
           </div>
 
-          <!-- <div class="border border-ink/10 rounded-lg bg-white/70 p-5 mt-6">
-            <h2 class="font-display text-xl text-ink mb-4">Add a review manually</h2>
-            <div class="space-y-3">
-              <div>
-                <label class="block text-xs font-mono uppercase text-charcoal/60 mb-1">Book</label>
-                <select id="manualReviewBook" class="w-full border border-ink/15 rounded px-3 py-2 bg-white"></select>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-                <div>
-                  <label class="block text-Add a review xs font-mono uppercase text-charcoal/60 mb-1">Rating</label>
-                  <select id="manualReviewRating" class="w-full border border-ink/15 rounded px-3 py-2 bg-white">
-                    <option value="5">★★★★★</option>
-                    <option value="4">★★★★</option>
-                    <option value="3">★★★</option>
-                    <option value="2">★★</option>
-                    <option value="1">★</option>
-                  </select>
-                </div>
-                <button id="submitManualReviewBtn"
-                  class="bg-brass text-white font-medium px-4 py-2.5 rounded hover:bg-brass/90 transition sm:col-span-1 sm:w-auto w-full">
-                  Publish review
-                </button>
-              </div>
-              <div>
-                <label class="block text-xs font-mono uppercase text-charcoal/60 mb-1">Comment</label>
-                <textarea id="manualReviewComment" rows="2"
-                  class="w-full border border-ink/15 rounded px-3 py-2 bg-white"></textarea>
-              </div>
-            </div>
-          </div> -->
-
           <div class="border border-ink/10 rounded-lg bg-white/70 p-5 mt-6 overflow-x-auto">
             <h2 class="font-display text-xl text-ink mb-4">Students</h2>
             <table class="w-full text-sm border-collapse min-w-[560px]">
@@ -406,14 +376,14 @@
               <h3 class="font-bold text-sm mb-2">KiU Library</h3>
               <p class="text-xs opacity-75">Providing access to knowledge and information resources for all members.</p>
             </div>
-            <div>
-              <h3 class="font-bold text-sm mb-2">Quick Links</h3>
-              <ul class="text-xs space-y-1 opacity-75">
-                <li><a href="index.html" class="hover:underline">Home</a></li>
-                <li><a href="#" class="hover:underline">Catalog</a></li>
-                <li><a href="#" class="hover:underline">Contact</a></li>
-              </ul>
-            </div>
+           <div>
+  <h3 class="font-bold text-sm mb-2">Quick Links</h3>
+  <ul class="text-xs space-y-1 opacity-75">
+    <li><a href="index.html" class="hover:underline">Home</a></li>
+    <li><a href="dashboard.html" class="hover:underline">Catalog</a></li>
+    <li><a href="contact.html" class="hover:underline">Contact</a></li>
+  </ul>
+</div>
             <div>
               <h3 class="font-bold text-sm mb-2">Support</h3>
               <p class="text-xs opacity-75">Hours: 9:00 AM - 5:00 PM<br>Email: registrar@kiu.ac.bd<br>Phone: 02-9988 32221</p>
@@ -645,8 +615,7 @@
         </div>
         <p class="text-xs font-mono text-charcoal/50">Signed in as <span id="profEmail" class="font-medium"></span> · email cannot be changed.</p>
         <p id="profCardInfo" class="text-xs font-mono text-brass hidden"></p>
-<!-- ADD THIS -->
-<p id="profFineInfo" class="text-xs font-mono text-rust font-semibold hidden"></p>
+        <p id="profFineInfo" class="text-xs font-mono text-rust font-semibold hidden"></p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-mono uppercase text-charcoal/60 mb-1">Department</label>
@@ -701,29 +670,29 @@
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/dashboard.js"></script>
- <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const bookGrid = document.getElementById('bookGrid');
-    if (!bookGrid) return;
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const bookGrid = document.getElementById('bookGrid');
+      if (!bookGrid) return;
 
-    bookGrid.addEventListener('click', (e) => {
-      const card = Array.from(bookGrid.children).find((el) => el.contains(e.target));
-      if (!card) return;
+      bookGrid.addEventListener('click', (e) => {
+        const card = Array.from(bookGrid.children).find((el) => el.contains(e.target));
+        if (!card) return;
 
-      e.stopImmediatePropagation();
-      const bookId = card.dataset.bookId || card.getAttribute('data-id');
-      if (bookId) {
-        window.location.href = `book.html?id=${encodeURIComponent(bookId)}`;
-        return;
-      }
-      const titleEl = card.querySelector('h1, h2, h3, h4, .font-display');
-      const title = (titleEl ? titleEl.textContent : card.textContent.split('\n')[0]).trim();
-      if (title) {
-        window.location.href = `book.html?title=${encodeURIComponent(title)}`;
-      }
-    }, true);
-  });
-</script>
+        e.stopImmediatePropagation();
+        const bookId = card.dataset.bookId || card.getAttribute('data-id');
+        if (bookId) {
+          window.location.href = `book.html?id=${encodeURIComponent(bookId)}`;
+          return;
+        }
+        const titleEl = card.querySelector('h1, h2, h3, h4, .font-display');
+        const title = (titleEl ? titleEl.textContent : card.textContent.split('\n')[0]).trim();
+        if (title) {
+          window.location.href = `book.html?title=${encodeURIComponent(title)}`;
+        }
+      }, true);
+    });
+  </script>
 </body>
 
 </html>

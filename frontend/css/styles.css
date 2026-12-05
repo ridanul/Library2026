@@ -384,3 +384,21 @@ body { font-family: 'IBM Plex Sans', sans-serif; background-color: var(--parchme
   background: #f1f5f9;
   border-color: #94a3b8;
 }
+/* Active top nav indicator */
+header nav a.active,
+.nav-links a.active {
+  color: #B8894A; /* brass */
+  font-weight: 700;
+  border-bottom: 2px solid #B8894A;
+  padding-bottom: 4px;
+}
+/* Active top nav pill */
+header a.nav-active,
+nav a.nav-active {
+  background-color: #D97706 !important;
+  color: #FFFFFF !important;
+  padding: 0.4rem 0.9rem !important;
+  border-radius: 0.375rem !important;
+  font-weight: 600 !important;
+  border-bottom: none !important;
+}
